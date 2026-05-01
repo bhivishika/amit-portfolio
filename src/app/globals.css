@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc; /* slate-50 */
+  --foreground: #000000; /* Pure black for body text */
+  --primary: #2563eb; /* blue-600 */
+  --primary-foreground: #ffffff; /* White for button text */
+  --accent: #3b82f6; /* blue-500 */
+  --card: rgba(255, 255, 255, 0.7);
+  --card-foreground: #000000;
+  --border: rgba(0, 0, 0, 0.1);
+  --muted: #475569; /* slate-600 */
+  --block-bg: rgba(59, 130, 246, 0.05); /* Softer light blue block for Light Mode */
+  --surface-bg: oklch(97% .01 264); /* Clean light surface for Light Mode */
+}
+
+:root[class~="dark"] {
+  --background: #03050c; /* Deeper, more "void" black */
+  --foreground: #f8fafc; /* slate-50 */
+  --primary: #00e5ff; /* Vibrant cyan */
+  --primary-foreground: #03050c;
+  --accent: #00e5ff;
+  --card: rgba(10, 12, 26, 0.8); /* More opaque, darker card bg */
+  --card-foreground: #f8fafc;
+  --border: rgba(255, 255, 255, 0.05);
+  --muted: #94a3b8; /* slate-400 */
+  --block-bg: rgba(13, 26, 50, 0.7);
+  --surface-bg: oklch(32% .07 264);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-block: var(--block-bg);
+  --color-surface: var(--surface-bg);
+  
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-typing: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+  
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+  }
+  @keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: var(--accent) }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-500;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/40 dark:bg-black/60 backdrop-blur-md border border-black/5 dark:border-white/10 shadow-xl;
+  }
+  .glass-dark {
+    @apply bg-black/20 dark:bg-black/60 backdrop-blur-lg border border-white/10 shadow-2xl;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-foreground to-primary dark:from-white dark:to-accent;
+  }
+  .bg-glow {
+    @apply relative overflow-hidden after:absolute after:inset-0 after:bg-[radial-gradient(circle_at_50%_50%,rgba(0,229,255,0.1),transparent_70%)];
+  }
 }

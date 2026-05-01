@@ -1,0 +1,31 @@
+---
+title: "The Art of Clean Code in TypeScript"
+date: "2024-04-15"
+excerpt: "Writing clean, maintainable TypeScript code is a core skill for any professional developer. Discover best practices and patterns."
+coverImage: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?q=80&w=800&auto=format&fit=crop"
+category: "TypeScript"
+author: "Amit Mondal"
+---
+
+# Clean Code in TypeScript
+
+TypeScript is powerful, but with great power comes the responsibility to write clean, type-safe code.
+
+## Best Practices
+
+*   **Avoid 'any'**: Use specific types or generics.
+*   **Composition over Inheritance**: Keep your architecture flexible.
+*   **Small Functions**: Each function should do one thing well.
+
+```typescript
+interface User {
+  id: string;
+  name: string;
+}
+
+function getUserName(user: User): string {
+  return user.name;
+}
+```
+
+By following these principles, you ensure your codebase remains scalable and easy to understand.
